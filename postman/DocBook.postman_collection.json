@@ -1,0 +1,13 @@
+{
+  "info": {"name":"DocBook API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"base","value":"http://localhost:5000/api"},{"key":"token","value":""},{"key":"doctorId","value":""},{"key":"appointmentId","value":""}],
+  "item":[
+    {"name":"Health","request":{"method":"GET","url":"{{base}}/health"}},
+    {"name":"Register Patient","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"name\":\"Demo Patient\",\"email\":\"patient@example.com\",\"password\":\"demo123\",\"role\":\"patient\"}"},"url":"{{base}}/auth/register"}},
+    {"name":"Login","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"email\":\"patient@example.com\",\"password\":\"demo123\"}"},"url":"{{base}}/auth/login"}},
+    {"name":"List Doctors","request":{"method":"GET","url":"{{base}}/doctors"}},
+    {"name":"Book Appointment","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\"doctor\":\"{{doctorId}}\",\"date\":\"2026-12-01\",\"time\":\"10:00\",\"reason\":\"Demo booking\"}"},"url":"{{base}}/appointments"}},
+    {"name":"My Appointments","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base}}/appointments/mine"}},
+    {"name":"Cancel Appointment","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{base}}/appointments/{{appointmentId}}/cancel"}}
+  ]
+}
